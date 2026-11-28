@@ -1,0 +1,2 @@
+# technical
+Daily Technical Analysis
