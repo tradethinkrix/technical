@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pre-Market Prep, Watchlist & Post-Market Scorecard</title>
+  <style>
+    :root {
+      --bg-ivory: #FAF8F5;
+      --surface-white: #FFFFFF;
+      --surface-subtle: #F3EFEA;
+      --text-primary: #1E2424;
+      --text-secondary: #4A5555;
+      --text-muted: #6E7A7A;
+      --accent-teal: #2C6E6A;
+      --accent-teal-dark: #1F524F;
+      --accent-teal-soft: #EBF3F2;
+      --accent-teal-border: #C5DCDA;
+      --border-neutral: #E2DDD5;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-ivory);
+      color: var(--text-primary);
+      font-family: var(--font-serif);
+      font-size: 17px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding: 64px 24px 96px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 52px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border-neutral);
+    }
+
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    h1 {
+      font-family: var(--font-sans);
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .schedule-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .schedule-pill {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-neutral);
+      border-radius: 6px;
+      padding: 6px 12px;
+    }
+
+    .schedule-pill strong {
+      color: var(--accent-teal-dark);
+      font-weight: 600;
+    }
+
+    section {
+      margin-bottom: 52px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .section-num {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-teal);
+      background-color: var(--accent-teal-soft);
+      border: 1px solid var(--accent-teal-border);
+      padding: 3px 9px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-family: var(--font-sans);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .duration-tag {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    p {
+      margin-bottom: 18px;
+      color: var(--text-secondary);
+    }
+
+    .card {
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-neutral);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-top: 16px;
+      box-shadow: 0 1px 3px rgba(30, 36, 36, 0.03);
+    }
+
+    .checklist {
+      list-style: none;
+    }
+
+    .checklist li {
+      position: relative;
+      padding-left: 32px;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .checklist li:last-child {
+      margin-bottom: 0;
+    }
+
+    .checklist input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--accent-teal);
+      border-radius: 4px;
+      background-color: var(--surface-white);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .checklist input[type="checkbox"]:checked {
+      background-color: var(--accent-teal);
+    }
+
+    .checklist input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 1px;
+      width: 4px;
+      height: 9px;
+      border: solid #FFFFFF;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .checklist label {
+      cursor: pointer;
+      display: block;
+    }
+
+    .checklist input[type="checkbox"]:checked + label {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    strong {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    code.ticker {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      background-color: var(--surface-subtle);
+      color: var(--accent-teal-dark);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border-neutral);
+    }
+
+    .table-wrapper {
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-neutral);
+      border-radius: 12px;
+      overflow-x: auto;
+      margin-top: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      background-color: var(--surface-subtle);
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border-neutral);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--border-neutral);
+      font-size: 15.5px;
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tf-badge {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent-teal-dark);
+      white-space: nowrap;
+    }
+
+    .journal-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .editorial-input,
+    .editorial-select,
+    .editorial-textarea {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--text-primary);
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--border-neutral);
+      border-radius: 6px;
+      padding: 9px 12px;
+      width: 100%;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .editorial-textarea {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      line-height: 1.6;
+      resize: vertical;
+      min-height: 82px;
+    }
+
+    .editorial-input:focus,
+    .editorial-select:focus,
+    .editorial-textarea:focus {
+      outline: none;
+      border-color: var(--accent-teal);
+      background-color: var(--surface-white);
+    }
+
+    .watchlist-table td {
+      padding: 10px 8px;
+      vertical-align: middle;
+    }
+
+    .watchlist-table input,
+    .watchlist-table select {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--text-primary);
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--border-neutral);
+      border-radius: 5px;
+      padding: 7px 9px;
+      width: 100%;
+    }
+
+    .watchlist-table input.ticker-input {
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent-teal-dark);
+      min-width: 72px;
+    }
+
+    .watchlist-table input.level-input {
+      min-width: 110px;
+    }
+
+    .watchlist-table input.plan-input {
+      min-width: 195px;
+    }
+
+    .watchlist-table input:focus,
+    .watchlist-table select:focus {
+      outline: none;
+      border-color: var(--accent-teal);
+      background-color: var(--surface-white);
+    }
+
+    .remove-row-btn {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1;
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .remove-row-btn:hover {
+      color: var(--text-primary);
+      background-color: var(--surface-subtle);
+      border-color: var(--border-neutral);
+    }
+
+    .watchlist-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .add-ticker-btn {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-teal-dark);
+      background-color: var(--accent-teal-soft);
+      border: 1px solid var(--accent-teal-border);
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .add-ticker-btn:hover {
+      background-color: #DFECEA;
+    }
+
+    .row-counter {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .scorecard-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--accent-teal-soft);
+      border: 1px solid var(--accent-teal-border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+
+    .score-label {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-teal-dark);
+    }
+
+    .score-sub {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .score-badge {
+      font-family: var(--font-sans);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent-teal-dark);
+      background-color: var(--surface-white);
+      border: 1px solid var(--accent-teal-border);
+      padding: 6px 14px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .scorecard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .rule-tile {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--border-neutral);
+      border-radius: 8px;
+      padding: 13px 15px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .rule-tile:hover {
+      border-color: var(--accent-teal-border);
+    }
+
+    .rule-tile input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      border: 1.5px solid var(--accent-teal);
+      border-radius: 4px;
+      background-color: var(--surface-white);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .rule-tile input[type="checkbox"]:checked {
+      background-color: var(--accent-teal);
+    }
+
+    .rule-tile input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 1px;
+      width: 4px;
+      height: 9px;
+      border: solid #FFFFFF;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .rule-text {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--text-primary);
+    }
+
+    .rule-text span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .reflection-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .save-status {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .callout {
+      background-color: var(--accent-teal-soft);
+      border-left: 4px solid var(--accent-teal);
+      border-radius: 0 10px 10px 0;
+      padding: 20px 24px;
+      margin-top: 18px;
+    }
+
+    .callout-title {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-teal-dark);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .callout p {
+      margin-bottom: 10px;
+      color: var(--text-primary);
+      font-size: 16px;
+    }
+
+    .callout p:last-child {
+      margin-bottom: 0;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-neutral);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-teal-dark);
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-neutral);
+      padding: 7px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-subtle);
+      border-color: var(--accent-teal-border);
+    }
+
+    .reset-btn {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-teal);
+      background: transparent;
+      border: 1px solid var(--accent-teal-border);
+      padding: 7px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .reset-btn:hover {
+      background-color: var(--accent-teal-soft);
+    }
+
+    .print-btn {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: var(--accent-teal);
+      border: 1px solid var(--accent-teal);
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .print-btn:hover {
+      background-color: var(--accent-teal-dark);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 40px 16px 64px;
+      }
+      h1 {
+        font-size: 28px;
+      }
+      .journal-meta,
+      .scorecard-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-header {
+        flex-wrap: wrap;
+      }
+      .duration-tag {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+
+    @media print {
+      body {
+        background-color: #FFFFFF;
+        padding: 20px;
+      }
+      .btn-group, .save-status, .watchlist-actions, .remove-col {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="eyebrow">Daily Trading Routine &bull; US Equity &amp; Options Session</span>
+      <h1>Pre-Market Price Action Checklist</h1>
+      <p class="subtitle">
+        A structured top-down workflow modeled on Jdub Trades’ preparation routine—built around clean liquidity levels, relative strength, predefined scenarios, and post-session accountability.
+      </p>
+      <div class="schedule-bar">
+        <span class="schedule-pill"><strong>Prep Window:</strong> 7:15 PM – 8:00 PM IST (8:45 AM – 9:30 AM EST)</span>
+        <span class="schedule-pill"><strong>Market Open:</strong> 8:00 PM IST (9:30 AM EST)*</span>
+      </div>
+    </header>
+
+    <section>
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>Catalysts &amp; Macro Context</h2>
+        <span class="duration-tag">7:15 – 7:25 PM IST (10 Min)</span>
+      </div>
+      <p>
+        Establish the broader market backdrop before inspecting individual charts so you are never blindsided by scheduled volatility spikes.
+      </p>
+      <div class="card">
+        <ul class="checklist">
+          <li>
+            <input type="checkbox" id="c1" class="persist" />
+            <label for="c1">
+              <strong>Economic Calendar:</strong> Check for high-impact releases (CPI, FOMC, PPI, Non-Farm Payrolls, or Fed speakers) scheduled around 7:00 PM or 8:30 PM IST (8:30 AM / 10:00 AM EST).
+            </label>
+          </li>
+          <li>
+            <input type="checkbox" id="c2" class="persist" />
+            <label for="c2">
+              <strong>Overnight Index Sentiment:</strong> Review <code class="ticker">ES</code> (S&amp;P 500) and <code class="ticker">NQ</code> (Nasdaq) futures to determine if the market is gapping up, gapping down, or chopping inside the prior day’s range.
+            </label>
+          </li>
+          <li>
+            <input type="checkbox" id="c3" class="persist" />
+            <label for="c3">
+              <strong>Large-Cap Catalysts:</strong> Scan high-beta leaders (<code class="ticker">NVDA</code>, <code class="ticker">AAPL</code>, <code class="ticker">META</code>, <code class="ticker">AMD</code>, <code class="ticker">TSLA</code>, <code class="ticker">MSFT</code>, <code class="ticker">AMZN</code>) for earnings, analyst revisions, or unusual pre-market volume.
+            </label>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>Top-Down Chart Levels</h2>
+        <span class="duration-tag">7:25 – 7:40 PM IST (15 Min)</span>
+      </div>
+      <p>
+        Open TradingView and work from higher timeframes down (Daily &rarr; 1-Hour &rarr; 15-Minute) on <code class="ticker">SPY</code>, <code class="ticker">QQQ</code>, and 3 to 5 focus stocks.
+      </p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Timeframe</th>
+              <th>Liquidity Levels</th>
+              <th>Institutional Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tf-badge">Daily / 4H</span></td>
+              <td><strong>PDH &amp; PDL</strong><br />Previous Day High &amp; Low</td>
+              <td>Primary breakout or rejection magnets for intraday trend expansion.</td>
+            </tr>
+            <tr>
+              <td><span class="tf-badge">Daily / 4H</span></td>
+              <td><strong>Supply &amp; Demand</strong><br />Major Swing Zones</td>
+              <td>Historical inflection points where institutional buyers or sellers stepped in.</td>
+            </tr>
+            <tr>
+              <td><span class="tf-badge">1H / 15m</span></td>
+              <td><strong>PMH &amp; PML</strong><br />Pre-Market High &amp; Low</td>
+              <td>Defines the overnight balance range; clean breaks often initiate the morning trend.</td>
+            </tr>
+            <tr>
+              <td><span class="tf-badge">Intraday</span></td>
+              <td><strong>VWAP &amp; ORB</strong><br />First 5m / 15m Range</td>
+              <td>Used after the 8:00 PM IST (9:30 AM EST) bell to confirm trend bias and pullback entries.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>Relative Strength &amp; Weakness Filter</h2>
+        <span class="duration-tag">7:40 – 7:50 PM IST (10 Min)</span>
+      </div>
+      <p>
+        Narrow your screen down to <strong>2 to 4 tickers</strong> offering the cleanest structural setups against the broader indices.
+      </p>
+      <div class="card">
+        <ul class="checklist">
+          <li>
+            <input type="checkbox" id="c4" class="persist" />
+            <label for="c4">
+              <strong>Relative Strength (Long Bias):</strong> Identify tickers holding near pre-market highs or green on the session while <code class="ticker">SPY</code> and <code class="ticker">QQQ</code> pull back.
+            </label>
+          </li>
+          <li>
+            <input type="checkbox" id="c5" class="persist" />
+            <label for="c5">
+              <strong>Relative Weakness (Short Bias):</strong> Identify tickers rejecting resistance or trading red while the broader market remains flat or positive.
+            </label>
+          </li>
+          <li>
+            <input type="checkbox" id="c6" class="persist" />
+            <label for="c6">
+              <strong>Eliminate Mid-Range Chop:</strong> Remove any stock trapped in the middle of yesterday’s range with no catalyst or clear liquidity target nearby.
+            </label>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>“If / Then” Scenario Planning</h2>
+        <span class="duration-tag">7:50 – 7:55 PM IST (5 Min)</span>
+      </div>
+      <p>
+        Never enter a position merely because price touches a line. Commit both sides of your trade plan to paper before the bell rings.
+      </p>
+      <div class="callout">
+        <span class="callout-title">Example Gameplan Template</span>
+        <p>
+          <strong>Bullish Scenario:</strong> If <code class="ticker">NVDA</code> breaks and holds above PMH ($142.50) with volume, look for long entries on the first 5-minute pullback targeting $145.00.
+        </p>
+        <p>
+          <strong>Bearish Scenario:</strong> If <code class="ticker">NVDA</code> rejects PMH and loses VWAP/PDH ($141.00), look for short entries targeting PDL ($138.50).
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>Risk &amp; Execution Discipline</h2>
+        <span class="duration-tag">7:55 – 8:00 PM IST</span>
+      </div>
+      <div class="card">
+        <ul class="checklist">
+          <li>
+            <input type="checkbox" id="c7" class="persist" />
+            <label for="c7">
+              <strong>Define Max Risk:</strong> Lock in your maximum dollar loss per trade (e.g., 1%–2% of account equity) and hard daily stop-loss before placing an order.
+            </label>
+          </li>
+          <li>
+            <input type="checkbox" id="c8" class="persist" />
+            <label for="c8">
+              <strong>Respect the Opening Volatility:</strong> Allow the first 1 to 3 minutes after 8:00 PM IST (9:30 AM EST) to settle so bid-ask spreads tighten and opening fakeouts clear.
+            </label>
+          </li>
+          <li>
+            <input type="checkbox" id="c9" class="persist" />
+            <label for="c9">
+              <strong>Set Price Alerts:</strong> Place TradingView alerts just ahead of PDH/PDL and PMH/PML levels so you react to structure rather than chasing candles.
+            </label>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>Daily Pre-Market Watchlist &amp; Gameplan Log</h2>
+        <span class="duration-tag">Pre-Bell Entry</span>
+      </div>
+      <p>
+        Record your focus tickers, key liquidity levels, and trigger scenarios before the bell. Entries save automatically in your browser.
+      </p>
+      <div class="card">
+        <div class="journal-meta">
+          <div class="field-group">
+            <label for="session-date">Session Date</label>
+            <input type="date" id="session-date" class="editorial-input persist" />
+          </div>
+          <div class="field-group">
+            <label for="market-bias">SPY / QQQ Pre-Market Context</label>
+            <input type="text" id="market-bias" class="editorial-input persist" placeholder="e.g., Gapping up above PDH, FOMC at 12:30 AM IST" />
+          </div>
+        </div>
+
+        <div class="table-wrapper" style="margin-top: 0;">
+          <table class="watchlist-table">
+            <thead>
+              <tr>
+                <th>Ticker</th>
+                <th>Bias</th>
+                <th>Key Levels (PMH / PML / PDH)</th>
+                <th>If / Then Execution Plan</th>
+                <th class="remove-col" style="width: 36px;"></th>
+              </tr>
+            </thead>
+            <tbody id="watchlist-body"></tbody>
+          </table>
+        </div>
+
+        <div class="watchlist-actions">
+          <button type="button" class="add-ticker-btn" onclick="addWatchlistRow()">+ Add Ticker</button>
+          <span class="row-counter" id="row-counter">4 focus tickers</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2>Post-Market Execution &amp; Discipline Scorecard</h2>
+        <span class="duration-tag">Session Close Review</span>
+      </div>
+      <p>
+        Grade your process rather than your P&amp;L. Check each rule you honored during today’s session to calculate your discipline score.
+      </p>
+      <div class="card">
+        <div class="scorecard-header-bar">
+          <div>
+            <span class="score-label">Session Process Grade</span>
+            <span class="score-sub" id="score-verdict">Check off the rules you followed today</span>
+          </div>
+          <div class="score-badge" id="score-display">0 / 6 (0%)</div>
+        </div>
+
+        <div class="scorecard-grid">
+          <label class="rule-tile" for="r1">
+            <input type="checkbox" id="r1" class="persist score-rule" />
+            <div class="rule-text">
+              <strong>Traded Only Watchlist Tickers</strong>
+              <span>Avoided impulsive mid-session symbol hopping</span>
+            </div>
+          </label>
+
+          <label class="rule-tile" for="r2">
+            <input type="checkbox" id="r2" class="persist score-rule" />
+            <div class="rule-text">
+              <strong>Waited for Key Level Confirmation</strong>
+              <span>Entered on retest/hold rather than chasing candles</span>
+            </div>
+          </label>
+
+          <label class="rule-tile" for="r3">
+            <input type="checkbox" id="r3" class="persist score-rule" />
+            <div class="rule-text">
+              <strong>Respected First 1–3 Min Open</strong>
+              <span>Let opening spreads and volatility settle first</span>
+            </div>
+          </label>
+
+          <label class="rule-tile" for="r4">
+            <input type="checkbox" id="r4" class="persist score-rule" />
+            <div class="rule-text">
+              <strong>Honored Hard Stop-Loss</strong>
+              <span>Exited immediately when invalidation level broke</span>
+            </div>
+          </label>
+
+          <label class="rule-tile" for="r5">
+            <input type="checkbox" id="r5" class="persist score-rule" />
+            <div class="rule-text">
+              <strong>Stayed Within Position Size Limit</strong>
+              <span>No oversized revenge trades or averaging down</span>
+            </div>
+          </label>
+
+          <label class="rule-tile" for="r6">
+            <input type="checkbox" id="r6" class="persist score-rule" />
+            <div class="rule-text">
+              <strong>Stopped at Max Daily Loss / Target</strong>
+              <span>Walked away cleanly once session limits were hit</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="journal-meta">
+          <div class="field-group">
+            <label for="trades-taken">Total Trades Taken</label>
+            <input type="text" id="trades-taken" class="editorial-input persist" placeholder="e.g., 2 trades (1W / 1L)" />
+          </div>
+          <div class="field-group">
+            <label for="session-net">Net Session R-Multiple / Result</label>
+            <input type="text" id="session-net" class="editorial-input persist" placeholder="e.g., +1.8R" />
+          </div>
+        </div>
+
+        <div class="reflection-stack">
+          <div class="field-group">
+            <label for="best-execution">1. What did I execute well today?</label>
+            <textarea id="best-execution" class="editorial-textarea persist" placeholder="e.g., Waited patiently for NVDA to retest PMH before entering calls..."></textarea>
+          </div>
+          <div class="field-group">
+            <label for="key-mistake">2. One mistake or hesitation to fix tomorrow</label>
+            <textarea id="key-mistake" class="editorial-textarea persist" placeholder="e.g., Cut my runner too early before price reached the 1H supply target..."></textarea>
+          </div>
+        </div>
+
+        <div class="save-status">
+          <span>*Note: US open shifts to 7:00 PM IST during US Daylight Saving Time (Mar–Nov).</span>
+          <span id="status-text">Auto-saved locally</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Archive &amp; Controls</span>
+      <div class="btn-group">
+        <button class="btn-secondary" onclick="exportMarkdown()">Export Markdown (.md)</button>
+        <button class="btn-secondary" onclick="exportCSV()">Export CSV (.csv)</button>
+        <button class="reset-btn" onclick="resetSession()">Reset Session</button>
+        <button class="print-btn" onclick="window.print()">Print / PDF</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'jdub_premarket_routine_v4';
+    const DEFAULT_PLACEHOLDERS = [
+      { ticker: 'NVDA', levels: 'PMH 142.5 / PDL 138', plan: 'Hold > 142.50 on 5m pullback -> 145' },
+      { ticker: 'AMD', levels: 'PDH / PML', plan: 'If...' },
+      { ticker: 'META', levels: 'PDH / PML', plan: 'If...' },
+      { ticker: 'SPY', levels: 'PDH / PML', plan: 'If...' }
+    ];
+
+    function updateRowCounter() {
+      const count = document.querySelectorAll('#watchlist-body tr').length;
+      document.getElementById('row-counter').textContent = `${count} focus ticker${count === 1 ? '' : 's'}`;
+    }
+
+    function createWatchlistRow(data = {}, index = 0, shouldSave = true) {
+      const tbody = document.getElementById('watchlist-body');
+      const tr = document.createElement('tr');
+      const ph = DEFAULT_PLACEHOLDERS[index] || { ticker: 'TSLA', levels: 'PDH / PML', plan: 'If...' };
+
+      tr.innerHTML = `
+        <td><input type="text" class="ticker-input wl-ticker" placeholder="${ph.ticker}" /></td>
+        <td>
+          <select class="wl-bias">
+            <option value="">Select</option>
+            <option value="Long">Long</option>
+            <option value="Short">Short</option>
+            <option value="Both">Two-Way</option>
+          </select>
+        </td>
+        <td><input type="text" class="level-input wl-levels" placeholder="${ph.levels}" /></td>
+        <td><input type="text" class="plan-input wl-plan" placeholder="${ph.plan}" /></td>
+        <td class="remove-col" style="text-align: center;">
+          <button type="button" class="remove-row-btn" title="Remove row" aria-label="Remove row">&times;</button>
+        </td>
+      `;
+
+      const tickerInput = tr.querySelector('.wl-ticker');
+      const biasSelect = tr.querySelector('.wl-bias');
+      const levelsInput = tr.querySelector('.wl-levels');
+      const planInput = tr.querySelector('.wl-plan');
+      const removeBtn = tr.querySelector('.remove-row-btn');
+
+      if (data.ticker) tickerInput.value = data.ticker;
+      if (data.bias) biasSelect.value = data.bias;
+      if (data.levels) levelsInput.value = data.levels;
+      if (data.plan) planInput.value = data.plan;
+
+      [tickerInput, biasSelect, levelsInput, planInput].forEach((el) => {
+        el.addEventListener('input', saveState);
+        el.addEventListener('change', saveState);
+      });
+
+      removeBtn.addEventListener('click', () => {
+        if (tbody.children.length > 1) {
+          tr.remove();
+          updateRowCounter();
+          saveState();
+        } else {
+          tickerInput.value = '';
+          biasSelect.value = '';
+          levelsInput.value = '';
+          planInput.value = '';
+          saveState();
+        }
+      });
+
+      tbody.appendChild(tr);
+      updateRowCounter();
+      if (shouldSave) saveState();
+    }
+
+    function addWatchlistRow() {
+      const currentCount = document.querySelectorAll('#watchlist-body tr').length;
+      createWatchlistRow({}, currentCount, true);
+    }
+
+    function getWatchlistData() {
+      const rows = [];
+      document.querySelectorAll('#watchlist-body tr').forEach((tr) => {
+        rows.push({
+          ticker: tr.querySelector('.wl-ticker').value,
+          bias: tr.querySelector('.wl-bias').value,
+          levels: tr.querySelector('.wl-levels').value,
+          plan: tr.querySelector('.wl-plan').value
+        });
+      });
+      return rows;
+    }
+
+    function getScoreSummary() {
+      const rules = document.querySelectorAll('.score-rule');
+      const total = rules.length;
+      let checked = 0;
+      rules.forEach((r) => {
+        if (r.checked) checked++;
+      });
+      const pct = Math.round((checked / total) * 100);
+      let grade = 'Unrated';
+      let verdict = 'Check off the rules you followed today';
+
+      if (checked > 0) {
+        if (pct === 100) {
+          grade = 'A+';
+          verdict = 'Grade A+ — Flawless process execution';
+        } else if (pct >= 80) {
+          grade = 'A';
+          verdict = 'Grade A — Strong discipline, minor refinement needed';
+        } else if (pct >= 50) {
+          grade = 'B';
+          verdict = 'Grade B — Mixed execution; review broken rules below';
+        } else {
+          grade = 'C';
+          verdict = 'Grade C — Process breakdown; tighten risk tomorrow';
+        }
+      }
+      return { checked, total, pct, grade, verdict };
+    }
+
+    function updateScore() {
+      const { checked, total, pct, verdict } = getScoreSummary();
+      document.getElementById('score-display').textContent = `${checked} / ${total} (${pct}%)`;
+      document.getElementById('score-verdict').textContent = verdict;
+    }
+
+    function saveState() {
+      const state = {
+        fields: {},
+        watchlist: getWatchlistData()
+      };
+      document.querySelectorAll('.persist').forEach((el) => {
+        state.fields[el.id] = el.type === 'checkbox' ? el.checked : el.value;
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateScore();
+      const status = document.getElementById('status-text');
+      status.textContent = 'Saved just now';
+      setTimeout(() => {
+        status.textContent = 'Auto-saved locally';
+      }, 1500);
+    }
+
+    function initDefaultWatchlist() {
+      const tbody = document.getElementById('watchlist-body');
+      tbody.innerHTML = '';
+      for (let i = 0; i < 4; i++) {
+        createWatchlistRow({}, i, false);
+      }
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const state = JSON.parse(saved);
+        if (state.fields) {
+          document.querySelectorAll('.persist').forEach((el) => {
+            if (state.fields[el.id] !== undefined) {
+              if (el.type === 'checkbox') {
+                el.checked = state.fields[el.id];
+              } else {
+                el.value = state.fields[el.id];
+              }
+            }
+          });
+        }
+        const tbody = document.getElementById('watchlist-body');
+        tbody.innerHTML = '';
+        if (Array.isArray(state.watchlist) && state.watchlist.length > 0) {
+          state.watchlist.forEach((row, idx) => createWatchlistRow(row, idx, false));
+        } else {
+          initDefaultWatchlist();
+        }
+      } else {
+        const dateInput = document.getElementById('session-date');
+        if (dateInput && !dateInput.value) {
+          dateInput.valueAsDate = new Date();
+        }
+        initDefaultWatchlist();
+      }
+      updateScore();
+    }
+
+    function resetSession() {
+      document.querySelectorAll('.persist').forEach((el) => {
+        if (el.type === 'checkbox') {
+          el.checked = false;
+        } else if (el.id === 'session-date') {
+          el.valueAsDate = new Date();
+        } else {
+          el.value = '';
+        }
+      });
+      initDefaultWatchlist();
+      localStorage.removeItem(STORAGE_KEY);
+      updateScore();
+    }
+
+    function downloadFile(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function getSessionDateStr() {
+      return document.getElementById('session-date').value || new Date().toISOString().split('T')[0];
+    }
+
+    function exportMarkdown() {
+      const date = getSessionDateStr();
+      const bias = document.getElementById('market-bias').value || 'N/A';
+      const { checked, total, pct, grade } = getScoreSummary();
+      const tradesTaken = document.getElementById('trades-taken').value || 'N/A';
+      const netResult = document.getElementById('session-net').value || 'N/A';
+      const well = document.getElementById('best-execution').value || 'N/A';
+      const mistake = document.getElementById('key-mistake').value || 'N/A';
+
+      const prepItems = [
+        { id: 'c1', label: 'Economic Calendar checked' },
+        { id: 'c2', label: 'Overnight ES / NQ index sentiment reviewed' },
+        { id: 'c3', label: 'Large-cap catalysts & volume scanned' },
+        { id: 'c4', label: 'Relative strength (long bias) filtered' },
+        { id: 'c5', label: 'Relative weakness (short bias) filtered' },
+        { id: 'c6', label: 'Mid-range chop eliminated' },
+        { id: 'c7', label: 'Max risk & daily stop-loss defined' },
+        { id: 'c8', label: 'Respected 1–3 min opening volatility window' },
+        { id: 'c9', label: 'TradingView price alerts set' }
+      ];
+
+      const ruleItems = [
+        { id: 'r1', label: 'Traded Only Watchlist Tickers' },
+        { id: 'r2', label: 'Waited for Key Level Confirmation' },
+        { id: 'r3', label: 'Respected First 1–3 Min Open' },
+        { id: 'r4', label: 'Honored Hard Stop-Loss' },
+        { id: 'r5', label: 'Stayed Within Position Size Limit' },
+        { id: 'r6', label: 'Stopped at Max Daily Loss / Target' }
+      ];
+
+      const watchlist = getWatchlistData();
+      let watchlistRows = '';
+      watchlist.forEach((row) => {
+        const t = (row.ticker || '').toUpperCase();
+        const b = row.bias || '-';
+        const l = row.levels || '-';
+        const p = row.plan || '-';
+        if (t || l !== '-' || p !== '-') {
+          watchlistRows += `| ${t || '-'} | ${b} | ${l} | ${p} |\n`;
+        }
+      });
+      if (!watchlistRows) {
+        watchlistRows = '| - | - | - | - |\n';
+      }
+
+      const md = `# Trading Session Log — ${date}
+
+## 1. Pre-Market Context
+- **SPY / QQQ Context:** ${bias}
+
+## 2. Pre-Market Preparation Checklist
+${prepItems.map(item => `- [${document.getElementById(item.id).checked ? 'x' : ' '}] ${item.label}`).join('\n')}
+
+## 3. Daily Watchlist & If/Then Scenarios
+
+| Ticker | Bias | Key Levels | If / Then Execution Plan |
+| :--- | :--- | :--- | :--- |
+${watchlistRows}
+## 4. Post-Market Execution Scorecard
+- **Process Grade:** ${grade} (${checked}/${total} — ${pct}%)
+- **Total Trades Taken:** ${tradesTaken}
+- **Net Session Result:** ${netResult}
+
+### Discipline Rules Followed
+${ruleItems.map(item => `- [${document.getElementById(item.id).checked ? 'x' : ' '}] ${item.label}`).join('\n')}
+
+### Post-Session Reflections
+1. **What did I execute well today?**
+   ${well.replace(/\n/g, '\n   ')}
+
+2. **One mistake or hesitation to fix tomorrow:**
+   ${mistake.replace(/\n/g, '\n   ')}
+`;
+
+      downloadFile(md, `trading-log-${date}.md`, 'text/markdown;charset=utf-8;');
+    }
+
+    function csvEscape(val) {
+      const str = String(val ?? '').replace(/"/g, '""');
+      return `"${str}"`;
+    }
+
+    function exportCSV() {
+      const date = getSessionDateStr();
+      const bias = document.getElementById('market-bias').value;
+      const { checked, total, pct, grade } = getScoreSummary();
+      const tradesTaken = document.getElementById('trades-taken').value;
+      const netResult = document.getElementById('session-net').value;
+      const well = document.getElementById('best-execution').value;
+      const mistake = document.getElementById('key-mistake').value;
+
+      const watchlistSummary = [];
+      getWatchlistData().forEach((row) => {
+        const t = (row.ticker || '').toUpperCase();
+        if (t || row.levels || row.plan) {
+          watchlistSummary.push(`${t || 'N/A'} (${row.bias || 'Unset'}): Levels [${row.levels || '-'}] | Plan [${row.plan || '-'}]`);
+        }
+      });
+
+      const headers = [
+        'Session Date',
+        'Market Context',
+        'Watchlist & Scenarios',
+        'Discipline Grade',
+        'Rules Honored',
+        'Score %',
+        'Trades Taken',
+        'Net Result (R)',
+        'Executed Well',
+        'Mistake to Fix'
+      ];
+
+      const row = [
+        date,
+        bias,
+        watchlistSummary.join(' ; '),
+        grade,
+        `${checked}/${total}`,
+        `${pct}%`,
+        tradesTaken,
+        netResult,
+        well,
+        mistake
+      ];
+
+      const csvContent = headers.map(csvEscape).join(',') + '\n' + row.map(csvEscape).join(',');
+      downloadFile(csvContent, `trading-log-${date}.csv`, 'text/csv;charset=utf-8;');
+    }
+
+    document.querySelectorAll('.persist').forEach((el) => {
+      el.addEventListener('input', saveState);
+      el.addEventListener('change', saveState);
+    });
+
+    loadState();
+  </script>
+</body>
+</html>
